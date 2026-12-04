@@ -1,0 +1,586 @@
+{
+  "version": "2.0.0",
+  "timestamp": "2026-12-04T20:10:18.589Z",
+  "startPoint": {
+    "x": 85.0861021147834,
+    "y": 131.81250937117474,
+    "locked": false,
+    "headingDeg": 90
+  },
+  "lines": [
+    {
+      "id": "line-mx3vp230-zy2hy1",
+      "color": "#ffc516",
+      "name": "advanceToFirstShot",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 500,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 83.31734911600749,
+        "y": 131.7090311514007
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "startDeg": 270,
+        "endDeg": 270,
+        "degrees": 90,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 1,
+              "interpolationType": "linear",
+              "reversed": false,
+              "parameters": {
+                "startDeg": 0,
+                "endDeg": 0
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "line-mx3vsaf3-tmvtqn",
+      "color": "#4e79a7",
+      "name": "advanceToBeforeFirstFlower",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 114.9093214096456,
+        "y": 95.52278848205779
+      },
+      "controlPoints": [
+        {
+          "x": 81.94803748279658,
+          "y": 104.8979665003475
+        },
+        {
+          "x": 112.10611546519787,
+          "y": 115.37461485074402
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "reverse": true,
+        "degrees": 180,
+        "startDeg": 90,
+        "endDeg": 0,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.8,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 270,
+                "endDeg": 180
+              }
+            },
+            {
+              "startProgress": 0.8,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": true,
+              "parameters": {
+                "degrees": 0
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "atomic",
+      "id": "line-mx988117-e525t5",
+      "endPoint": {
+        "x": 129.85319410319408,
+        "y": 95.26044226044226
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "reverse": true,
+        "degrees": 0,
+        "startDeg": 0,
+        "endDeg": 0,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 1,
+              "interpolationType": "linear",
+              "reversed": false,
+              "parameters": {
+                "startDeg": 0,
+                "endDeg": 0
+              }
+            }
+          ]
+        }
+      },
+      "color": "#76b7b2",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 4000,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "name": "advanceToFirstFlower"
+    },
+    {
+      "id": "line-mx3w4ih6-er16s2",
+      "color": "#b07aa1",
+      "name": "advanceToSecondShot",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 500,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 81.15329654657367,
+        "y": 10.928300807321646
+      },
+      "controlPoints": [
+        {
+          "x": 90.5165201113441,
+          "y": 97.42458004418458
+        },
+        {
+          "x": 141.5,
+          "y": 5.6210345847483545
+        },
+        {
+          "x": 84.88022620295068,
+          "y": 44.60127468980272
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "reverse": true,
+        "degrees": 0,
+        "startDeg": 0,
+        "endDeg": 267,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 1,
+              "interpolationType": "linear",
+              "reversed": false,
+              "parameters": {
+                "startDeg": 0,
+                "endDeg": 0
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "line-mx3whwb9-gebbru",
+      "color": "#f28e2b",
+      "name": "advanceToBeforeSecondFlower",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 250,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 96.08768203858311,
+        "y": 21.609578717727754
+      },
+      "controlPoints": [
+        {
+          "x": 75.31089260308023,
+          "y": 24.852671939299658
+        },
+        {
+          "x": 92.52310435778931,
+          "y": 47.73962822806667
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "reverse": true,
+        "degrees": 0,
+        "startDeg": 267,
+        "endDeg": 270,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.15,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 267,
+                "endDeg": 270
+              }
+            },
+            {
+              "startProgress": 0.15,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": true,
+              "parameters": {
+                "degrees": 90
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "atomic",
+      "id": "line-mx98dtqb-qmteox",
+      "endPoint": {
+        "x": 96.15421049194687,
+        "y": 13.34535753661782
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "reverse": true,
+        "degrees": 270,
+        "startDeg": 0,
+        "endDeg": 0,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 1,
+              "interpolationType": "linear",
+              "reversed": false,
+              "parameters": {
+                "startDeg": 0,
+                "endDeg": 0
+              }
+            }
+          ]
+        }
+      },
+      "color": "#9c755f",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 4000,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "name": "advanceToSecondFlower"
+    },
+    {
+      "id": "line-mx3wmd4g-8j3hiu",
+      "color": "#76b7b2",
+      "name": "advanceToThirdShot",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 500,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 80.7919401980737,
+        "y": 11.353770220734583
+      },
+      "controlPoints": [
+        {
+          "x": 95.91294970051298,
+          "y": 52.95947304611221
+        },
+        {
+          "x": 75.34421954077064,
+          "y": 25.243139547451065
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "reverse": true,
+        "degrees": 267,
+        "startDeg": 270,
+        "endDeg": 267,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 1,
+              "interpolationType": "linear",
+              "reversed": false,
+              "parameters": {
+                "startDeg": 0,
+                "endDeg": 0
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "line-mx3wo9p4-3z99m4",
+      "color": "#9c755f",
+      "name": "advanceToPark",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 126.72951684980782,
+        "y": 21.644491155392792
+      },
+      "controlPoints": [
+        {
+          "x": 76.41797732373664,
+          "y": 31.519751309215103
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "reverse": false,
+        "degrees": 0,
+        "startDeg": 267,
+        "endDeg": 270,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 1,
+              "interpolationType": "linear",
+              "reversed": false,
+              "parameters": {
+                "startDeg": 0,
+                "endDeg": 0
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "shapes": [
+    {
+      "id": "biobuzz-red-hive",
+      "name": "Red HIVE",
+      "vertices": [
+        {
+          "x": 46,
+          "y": 50
+        },
+        {
+          "x": 48.6,
+          "y": 50
+        },
+        {
+          "x": 48.6,
+          "y": 91.4
+        },
+        {
+          "x": 46,
+          "y": 91.4
+        }
+      ],
+      "color": "#dc2626",
+      "fillColor": "#ff6b6b"
+    },
+    {
+      "id": "biobuzz-blue-hive",
+      "name": "Blue HIVE",
+      "vertices": [
+        {
+          "x": 96.5,
+          "y": 91.4
+        },
+        {
+          "x": 93.9,
+          "y": 91.4
+        },
+        {
+          "x": 93.9,
+          "y": 50
+        },
+        {
+          "x": 96.5,
+          "y": 50
+        }
+      ],
+      "color": "#2563eb",
+      "fillColor": "#60a5fa"
+    },
+    {
+      "id": "biobuzz-flower-top",
+      "name": "Scoring-Side FLOWER",
+      "vertices": [
+        {
+          "x": 43.4,
+          "y": 141.5
+        },
+        {
+          "x": 50.1,
+          "y": 141.5
+        },
+        {
+          "x": 50.1,
+          "y": 139.4
+        },
+        {
+          "x": 46.75,
+          "y": 137.7
+        },
+        {
+          "x": 43.4,
+          "y": 139.4
+        }
+      ],
+      "color": "#dc2626",
+      "fillColor": "#ff6b6b"
+    },
+    {
+      "id": "biobuzz-flower-right",
+      "name": "Blue Alliance FLOWER",
+      "vertices": [
+        {
+          "x": 141.5,
+          "y": 98.1
+        },
+        {
+          "x": 139.4,
+          "y": 98.1
+        },
+        {
+          "x": 137.7,
+          "y": 94.75
+        },
+        {
+          "x": 139.4,
+          "y": 91.4
+        },
+        {
+          "x": 141.5,
+          "y": 91.4
+        }
+      ],
+      "color": "#2563eb",
+      "fillColor": "#60a5fa"
+    },
+    {
+      "id": "biobuzz-flower-bottom",
+      "name": "Audience-Side FLOWER",
+      "vertices": [
+        {
+          "x": 91.15,
+          "y": 0
+        },
+        {
+          "x": 97.8,
+          "y": 0
+        },
+        {
+          "x": 97.8,
+          "y": 2.1
+        },
+        {
+          "x": 94.5,
+          "y": 3.8
+        },
+        {
+          "x": 91.15,
+          "y": 2.1
+        }
+      ],
+      "color": "#2563eb",
+      "fillColor": "#60a5fa"
+    },
+    {
+      "id": "biobuzz-flower-left",
+      "name": "Red Alliance FLOWER",
+      "vertices": [
+        {
+          "x": 0,
+          "y": 50.35
+        },
+        {
+          "x": 2.1,
+          "y": 50.35
+        },
+        {
+          "x": 3.8,
+          "y": 47
+        },
+        {
+          "x": 2.1,
+          "y": 43.65
+        },
+        {
+          "x": 0,
+          "y": 43.65
+        }
+      ],
+      "color": "#dc2626",
+      "fillColor": "#ff6b6b"
+    }
+  ],
+  "sequence": [
+    {
+      "kind": "path",
+      "lineId": "line-mx3vp230-zy2hy1"
+    },
+    {
+      "kind": "path",
+      "lineId": "line-mx3vsaf3-tmvtqn"
+    },
+    {
+      "kind": "path",
+      "lineId": "line-mx988117-e525t5"
+    },
+    {
+      "kind": "path",
+      "lineId": "line-mx3w4ih6-er16s2"
+    },
+    {
+      "kind": "path",
+      "lineId": "line-mx3whwb9-gebbru"
+    },
+    {
+      "kind": "path",
+      "lineId": "line-mx98dtqb-qmteox"
+    },
+    {
+      "kind": "path",
+      "lineId": "line-mx3wmd4g-8j3hiu"
+    },
+    {
+      "kind": "path",
+      "lineId": "line-mx3wo9p4-3z99m4"
+    }
+  ],
+  "fieldPoints": [],
+  "robot": {
+    "forwardVelocity": 75,
+    "strafeVelocity": 65,
+    "aVelocity": 3.141592653589793,
+    "kFriction": 0.1,
+    "rLength": 18,
+    "rWidth": 18,
+    "drivetrainOffsetX": 0,
+    "drivetrainOffsetY": 0,
+    "safetyMargin": 1,
+    "maxAcceleration": 50,
+    "maxDeceleration": 50
+  },
+  "activePaths": []
+}
