@@ -25,7 +25,7 @@ public class goodTeleop extends LinearOpMode {
     // --- Drive & Intake Constants ---
     static final double MAX_VELOCITY_TICKS = 2300.0;        // Drive motor max ticks/sec (312 RPM Yellow Jacket)
     static final double DRIVE_POWER_MULTIPLIER = 1;       // Scales all 4 drive motors to 50% speed (change to 1.0 for full speed)
-    static final double INTAKE_MAX_VELOCITY_TICKS = 700;  // Intake motor max ticks/sec
+    static final double INTAKE_MAX_VELOCITY_TICKS = 1200.0;  // Intake motor max ticks/sec
 
     // Drive & Strafe Slew Rates (smooth ramp for GT2 belts)
     static final double MAX_ACCEL_PER_SEC = 2.0;            // Forward/strafe ramp-up rate
@@ -45,7 +45,7 @@ public class goodTeleop extends LinearOpMode {
     static final double CLUTCH_ENGAGE_DELAY = 0.20;         // Time motor waits after servo commands 0.08 so clutch locks before spinning
 
     // --- Failsafe Encoder Limit ---
-    static final int MAX_FULL_RETRACT_TICKS = 1500;         // Failsafe: Max ticks allowed during full pull-down
+    static final int MAX_FULL_RETRACT_TICKS = 1300;         // Failsafe: Max ticks allowed during full pull-down
 
     boolean rampDown = false;
     boolean lastGamepad2Y = false;
@@ -131,6 +131,8 @@ public class goodTeleop extends LinearOpMode {
             telemetry.addData("NC Limit Switch", limitSwitch.isPressed() ? "AT REST / UP (true)" : "TRIPPED / DOWN (false)");
             telemetry.update();
         }
+
+        waitForStart();
 
         loopTimer.reset();
         retractTimer.reset();
@@ -268,14 +270,14 @@ public class goodTeleop extends LinearOpMode {
         lastRightTriggerPressed = currentRightTriggerPressed;
 
         // Gamepad2 B: Emergency reset & manual clutch toggle (0.08 <-> 0.2)
-        if (overridePressedEdge) {
-            retractMotor.setPower(0.0);
-            retractState = RetractState.IDLE;
-            manualClutchReleased = !manualClutchReleased;
-            blastOff.setPosition(manualClutchReleased ? SERVO_RELEASED : SERVO_ENGAGED);
-            safetyStatus = manualClutchReleased ? "MANUAL CLUTCH OPEN" : "MANUAL CLUTCH CLOSED";
-            return;
-        }
+//        if (overridePressedEdge) {
+//            retractMotor.setPower(0.0);
+//            retractState = RetractState.IDLE;
+//            manualClutchReleased = !manualClutchReleased;
+//            blastOff.setPosition(manualClutchReleased ? SERVO_RELEASED : SERVO_ENGAGED);
+//            safetyStatus = manualClutchReleased ? "MANUAL CLUTCH OPEN" : "MANUAL CLUTCH CLOSED";
+//            return;
+//        }
 
         // Gamepad2 X: Automatic Fire -> Wait -> Engage Clutch -> Retract
         if (firePressedEdge && !isCatapultUpOrRetracting()) {

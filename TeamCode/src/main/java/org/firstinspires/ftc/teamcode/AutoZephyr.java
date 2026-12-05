@@ -38,12 +38,12 @@ public class AutoZephyr extends LinearOpMode {
     private TouchSensor limitSwitch;
 
     // --- Mechanism Constants (from greatTeleop) ---
-    private static final double INTAKE_MAX_VELOCITY_TICKS = 700.0;
+    private static final double INTAKE_MAX_VELOCITY_TICKS = 1200.0;
     private static final double SERVO_ENGAGED = 0.05;
     private static final double SERVO_RELEASED = 0.2;
     private static final double FIRE_LAUNCH_DELAY = 0.4;
     private static final double CLUTCH_ENGAGE_DELAY = 0.20;
-    private static final int MAX_FULL_RETRACT_TICKS = 1500;
+    private static final int MAX_FULL_RETRACT_TICKS = 1300;
 
     private static final double RAMP_RETRACTED = 0.0;
     private static final double RAMP_DEPLOYED = 0.69420;
@@ -52,7 +52,7 @@ public class AutoZephyr extends LinearOpMode {
     // --- Flower Approach & Ramp Timing Constants ---
 //    private static final double FLOWER_APPROACH_SPEED = 2.0;          // 2 in/s slow approach
 //    private static final double FLOWER_APPROACH_SLOW_DISTANCE = 18.0;  // Final 6 in before each flower (3.0 s at 2 in/s)
-    private static final double RAMP_DEPLOY_LEAD_SECONDS = 250;       // Ramp down 2.0 s before reaching flower
+    private static final double RAMP_DEPLOY_LEAD_MS = 250;       // Ramp down 2.0 s before reaching flower
     private static final double RAMP_RETRACT_AFTER_LEAVE_MS = 500; // Ramp up 2.0 s after leaving flower
 
     private enum RetractState {
@@ -256,7 +256,7 @@ public class AutoZephyr extends LinearOpMode {
                 parallel(
                         follow(follower, advanceToBeforeFirstFlower()),
                         sequential(
-                                waitMs(RAMP_DEPLOY_LEAD_SECONDS),
+                                waitMs(RAMP_DEPLOY_LEAD_MS),
 //                                Commands.waitUntil(() -> isTwoSecondsBeforeFlower(intakeFlower1)),
                                 deployRamp()
                         )
@@ -280,7 +280,7 @@ public class AutoZephyr extends LinearOpMode {
                 parallel(
                         follow(follower, advanceToBeforeSecondFlower()),
                         sequential(
-                                waitMs(RAMP_DEPLOY_LEAD_SECONDS),
+                                waitMs(RAMP_DEPLOY_LEAD_MS),
 //                                Commands.waitUntil(() -> isTwoSecondsBeforeFlower(intakeFlower2)),
                                 deployRamp()
                         )

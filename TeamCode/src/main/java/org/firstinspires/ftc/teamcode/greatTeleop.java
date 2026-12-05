@@ -1,6 +1,9 @@
 package org.firstinspires.ftc.teamcode;
 
 
+import static com.pedropathing.ivy.Scheduler.schedule;
+
+import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -20,8 +23,6 @@ public class greatTeleop extends OpMode {
     boolean rampDownToggle = false;
     boolean intakeToggle = false;
 
-    boolean autoReloadCatapult = true;
-
     private final RaybotRatchet myRatchet;
 
     //constructor class, pre initialization of variables
@@ -29,11 +30,9 @@ public class greatTeleop extends OpMode {
         myRatchet = new RaybotRatchet();
     }
 
-    String safetyStatus = "OK";
-
-
     @Override
     public void init() {
+        Scheduler.reset();
         myRatchet.initRatchet(
                 hardwareMap,
                 "frontLeftDrive",
@@ -68,16 +67,22 @@ public class greatTeleop extends OpMode {
         updateIntake(gamepad2.left_trigger, gamepad2.left_bumper);
         updateRamp(gamepad2.y);
 
+        Scheduler.execute();
         // --- 10) Diagnostic Telemetry ---
         telemetry.addData("Catapult State", myRatchet.getCatapultState());
         telemetry.addData("Clutch Servo Target", myRatchet.getBlastOffPosition());
         telemetry.addData("Ramp Position", myRatchet.getRampState() == RaybotRatchet.RampState.RAMP_DOWN ? "DOWN (" + RaybotRatchet.RAMP_DOWN_POSITION + ")" : "UP (" + RaybotRatchet.RAMP_UP_POSITION + ")");
-        telemetry.addData("NC Limit Switch", myRatchet.isLimitSwitchPressed() ? "AT REST / UP (true)" : "TRIPPED / DOWN (false)");
+        telemetry.addData("isLimitSwitchPressed()", myRatchet.isLimitSwitchPressed());
         telemetry.addData("Retract Ticks Moved", Math.abs(myRatchet.getRetractTicksMoved()));
-        telemetry.addData("Safety Status", safetyStatus);
         telemetry.addData("Intake State", myRatchet.getIntakeState());
         telemetry.addData("Ratchet Safety Status", myRatchet.getSafetyStatus());
         telemetry.update();
+    }
+
+    @Override
+    public void stop() {
+        myRatchet.stopCatapult();
+        Scheduler.reset();
     }
 
     /**
@@ -92,12 +97,12 @@ public class greatTeleop extends OpMode {
         lastLeftTriggerPressed = currentLeftTriggerPressed;
 
         if (reverseButtonHeld) {
-            myRatchet.reverseIntake();
+            schedule(myRatchet.reverseIntake());
             return;
         }
 
-        if (myRatchet.isCatapultUpOrRetracting()) {
-            myRatchet.stopIntake();
+        if (!myRatchet.isCatapultReadyToFire()) {
+            schedule(myRatchet.stopIntake());
             return;
         }
 
@@ -106,9 +111,9 @@ public class greatTeleop extends OpMode {
         }
 
         if (intakeToggle) {
-            myRatchet.stopIntake();
+            schedule(myRatchet.startIntake());
         } else {
-            myRatchet.startIntake();
+            schedule(myRatchet.stopIntake());
         }
 
     }
@@ -120,9 +125,9 @@ public class greatTeleop extends OpMode {
             rampDownToggle = !rampDownToggle;
         }
         if (rampDownToggle) {
-            myRatchet.MoveRampDown();
+            schedule(myRatchet.deployRamp());
         } else {
-            myRatchet.moveRampUp();
+            schedule(myRatchet.retractRamp());
         }
     }
 
@@ -139,27 +144,24 @@ public class greatTeleop extends OpMode {
 
         // Gamepad2 B: Emergency reset, basically fire the catapult
         if (overridePressedEdge) {
-            myRatchet.fireCatapult();
-            myRatchet.stopIntake();
-            autoReloadCatapult = false;
+            schedule(
+                    myRatchet.fireCatapult(true),
+                    myRatchet.stopIntake()
+            );
             return;
         }
 
-        // Gamepad2 X: Automatic Fire -> Wait -> Engage Clutch -> Retract -> start intake
-        if (firePressedEdge && !myRatchet.isCatapultUpOrRetracting()) {
-            myRatchet.fireCatapult();
+        // Gamepad2 X: Fire, then reload; the intake toggle resumes when ready.
+        if (firePressedEdge) {
+            schedule(myRatchet.fireAndReloadCatapult());
             return;
         }
 
-        if(rightTriggerPressedEdge){
-            autoReloadCatapult = true;
+        if (rightTriggerPressedEdge) {
+            schedule(myRatchet.retractCatapult());
             return;
         }
 
-        if(autoReloadCatapult){
-            myRatchet.reloadCatapult();
-            myRatchet.startIntake();
-        }
 
     }
 }
