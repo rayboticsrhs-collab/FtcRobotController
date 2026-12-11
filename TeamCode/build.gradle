@@ -1,4 +1,5 @@
 apply plugin: 'com.android.application'
+apply plugin: 'org.jetbrains.kotlin.android'
 
 //
 // build.gradle in TeamCode
@@ -21,6 +22,13 @@ android {
 
     packagingOptions {
         jniLibs.useLegacyPackaging true
+    }
+}
+
+// Kotlin must target the same Java version as the rest of the project (see build.common.gradle).
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8
     }
 }
 

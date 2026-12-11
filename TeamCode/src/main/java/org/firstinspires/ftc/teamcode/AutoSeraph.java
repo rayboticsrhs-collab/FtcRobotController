@@ -79,12 +79,12 @@ public class AutoSeraph extends LinearOpMode {
                 "advanceToSecondShot", "advanceToBeforeSecondFlower", "advanceToSecondFlower",
                 "advanceToThirdShot", "advanceToPark");
         follower = Constants.create(hardwareMap);
-        follower.setPose(paths.startPose());
+        follower.setPose(paths.getStartPose());
         follower.update();
 
-        telemetry.addData("Paths", "%d loaded from %s", paths.names().size(), paths.source());
+        telemetry.addData("Paths", "%d loaded from %s", paths.getNames().size(), paths.getSource());
         telemetry.addData("Start pose", "x=%.1f y=%.1f heading=%.0f°",
-                paths.startPose().x(), paths.startPose().y(), Math.toDegrees(paths.startPose().heading()));
+                paths.getStartPose().x(), paths.getStartPose().y(), Math.toDegrees(paths.getStartPose().heading()));
         telemetry.addData("NC Limit Switch", robot.isLimitSwitchPressed() ? "TRIPPED / DOWN (false)" : "AT REST / UP (true)");
         telemetry.update();
 
