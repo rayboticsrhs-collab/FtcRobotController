@@ -56,17 +56,17 @@ class PedroPathFile private constructor(
         /** Loads [fileName] (e.g. "AutoSeraph.pp.json"), preferring the copy on robot storage. */
         @JvmStatic
         fun load(context: Context, fileName: String): PedroPathFile {
-            val override = File(File(AppUtil.FIRST_FOLDER, FOLDER), fileName)
+            val robotFile = File(File(AppUtil.FIRST_FOLDER, FOLDER), fileName)
             val (source, json) = try {
-                if (override.isFile) {
-                    "robot storage (${override.path})" to override.readText()
+                if (robotFile.isFile) {
+                    "robot storage (${robotFile.path})" to robotFile.readText()
                 } else {
                     "built into app" to context.assets.open("$FOLDER/$fileName")
                         .bufferedReader().use { it.readText() }
                 }
             } catch (e: java.io.IOException) {
                 throw IllegalStateException(
-                    "Path file $fileName not found on robot storage (${override.path}) " +
+                    "Path file $fileName not found on robot storage (${robotFile.path}) " +
                         "or in app assets/$FOLDER/", e
                 )
             }
