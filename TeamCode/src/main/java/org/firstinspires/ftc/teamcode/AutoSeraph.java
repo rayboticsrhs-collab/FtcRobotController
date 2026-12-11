@@ -1,16 +1,13 @@
 package org.firstinspires.ftc.teamcode;
 
-import com.pedropathing.api.Paths;
-import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
-import com.pedropathing.math.Pose;
-import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.pedro.PedroPathFile;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
@@ -26,48 +23,27 @@ public class AutoSeraph extends LinearOpMode {
     private final RaybotRatchet robot = new RaybotRatchet();
     private Follower follower;
 
-    private final PoseFactory poseFactory = PoseFactory.degrees();
-    private final Pose start = poseFactory.of(85.0861, 131.8125, 90);
-    private final Pose firstShot = poseFactory.of(83.3173, 131.709, 90);
-
-    private final Pose beforeFirstFlower = poseFactory.of(114.9093, 95.5228, 0);
-    private final Pose advanceToBeforeFirstFlowerControlPoint1 = poseFactory.of(81.948, 104.898, 0);
-    private final Pose advanceToBeforeFirstFlowerControlPoint2 = poseFactory.of(112.1061, 115.3746, 0);
-    private final Pose firstFlower = poseFactory.of(125.8532, 95.2604, 0);
-
-    private final Pose secondShot = poseFactory.of(81.1533, 10.9283, 267);
-    private final Pose advanceToSecondShotControlPoint1 = poseFactory.of(90.5165, 97.4246, 0);
-    private final Pose advanceToSecondShotControlPoint2 = poseFactory.of(141.5, 5.621, 0);
-    private final Pose advanceToSecondShotControlPoint3 = poseFactory.of(84.8802, 44.6013, 0);
-
-    private final Pose beforeSecondFlower = poseFactory.of(96.0877, 21.6096, 270);
-    private final Pose advanceToBeforeSecondFlowerControlPoint1 = poseFactory.of(75.3109, 24.8527, 0);
-    private final Pose advanceToBeforeSecondFlowerControlPoint2 = poseFactory.of(92.5231, 47.7396, 0);
-    private final Pose secondFlower = poseFactory.of(96.1542, 13.3454, 270);
-
-    private final Pose thirdShot = secondShot;
-    private final Pose advanceToThirdShotControlPoint1 = poseFactory.of(95.9129, 52.9595, 0);
-    private final Pose advanceToThirdShotControlPoint2 = poseFactory.of(75.3442, 25.2431, 0);
-    private final Pose park = poseFactory.of(126.7295, 21.6445, 270);
-    private final Pose advanceToParkControlPoint1 = poseFactory.of(76.418, 31.5198, 0);
+    // Paths come from the visualizer save file; see PedroPathFile for how to update them.
+    private static final String PATH_FILE = "AutoSeraph.pp.json";
+    private PedroPathFile paths;
 
     public Command autoRoutine() {
         return sequential(
                 robot.retractCatapult(),
                 waitMs(250),
-                follow(follower, advanceToFirstShot()),
+                follow(follower, paths.get("advanceToFirstShot")),
                 waitMs(500),
                 robot.fireAndReloadCatapult(),
                 waitMs(50),
                 parallel(
-                        follow(follower, advanceToBeforeFirstFlower()),
+                        follow(follower, paths.get("advanceToBeforeFirstFlower")),
                         sequential(waitMs(RAMP_DEPLOY_LEAD_MS), robot.deployRamp())
                 ),
                 robot.startIntake(),
-                follow(follower, advanceToFirstFlower()),
+                follow(follower, paths.get("advanceToFirstFlower")),
                 waitMs(4000),
                 parallel(
-                        follow(follower, advanceToSecondShot()),
+                        follow(follower, paths.get("advanceToSecondShot")),
                         robot.stopIntake(),
                         sequential(waitMs(RAMP_RETRACT_AFTER_LEAVE_MS), robot.retractRamp())
                 ),
@@ -76,20 +52,20 @@ public class AutoSeraph extends LinearOpMode {
                 waitMs(50),
                 robot.startIntake(),
                 parallel(
-                        follow(follower, advanceToBeforeSecondFlower()),
+                        follow(follower, paths.get("advanceToBeforeSecondFlower")),
                         sequential(waitMs(RAMP_DEPLOY_LEAD_MS), robot.deployRamp())
                 ),
-                follow(follower, advanceToSecondFlower()),
+                follow(follower, paths.get("advanceToSecondFlower")),
                 waitMs(4000),
                 parallel(
-                        follow(follower, advanceToThirdShot()),
+                        follow(follower, paths.get("advanceToThirdShot")),
                         robot.stopIntake(),
                         sequential(waitMs(RAMP_RETRACT_AFTER_LEAVE_MS), robot.retractRamp())
                 ),
                 waitMs(500),
                 robot.fireAndReloadCatapult(),
                 waitMs(50),
-                follow(follower, advanceToPark())
+                follow(follower, paths.get("advanceToPark"))
         );
     }
 
@@ -97,10 +73,18 @@ public class AutoSeraph extends LinearOpMode {
     public void runOpMode() {
         Scheduler.reset();
         robot.initMechanisms(hardwareMap, "intakeMotor", "retractMotor", "blastOff", "rampServo", "limitSwitch");
+        paths = PedroPathFile.load(hardwareMap.appContext, PATH_FILE);
+        paths.require(
+                "advanceToFirstShot", "advanceToBeforeFirstFlower", "advanceToFirstFlower",
+                "advanceToSecondShot", "advanceToBeforeSecondFlower", "advanceToSecondFlower",
+                "advanceToThirdShot", "advanceToPark");
         follower = Constants.create(hardwareMap);
-        follower.setPose(start);
+        follower.setPose(paths.startPose());
         follower.update();
 
+        telemetry.addData("Paths", "%d loaded from %s", paths.names().size(), paths.source());
+        telemetry.addData("Start pose", "x=%.1f y=%.1f heading=%.0f°",
+                paths.startPose().x(), paths.startPose().y(), Math.toDegrees(paths.startPose().heading()));
         telemetry.addData("NC Limit Switch", robot.isLimitSwitchPressed() ? "TRIPPED / DOWN (false)" : "AT REST / UP (true)");
         telemetry.update();
 
@@ -131,44 +115,5 @@ public class AutoSeraph extends LinearOpMode {
             robot.stopCatapult();
             Scheduler.reset();
         }
-    }
-
-    public Path advanceToFirstShot() {
-        return Paths.line(start, firstShot).constant(firstShot);
-    }
-
-    public Path advanceToBeforeFirstFlower() {
-        return Paths.curve(firstShot, advanceToBeforeFirstFlowerControlPoint1,
-                advanceToBeforeFirstFlowerControlPoint2, beforeFirstFlower)
-                .linear(firstShot, beforeFirstFlower);
-    }
-
-    public Path advanceToFirstFlower() {
-        return Paths.line(beforeFirstFlower, firstFlower).constant(firstFlower);
-    }
-
-    public Path advanceToSecondShot() {
-        return Paths.curve(firstFlower, advanceToSecondShotControlPoint1,
-                advanceToSecondShotControlPoint2, advanceToSecondShotControlPoint3, secondShot)
-                .linear(firstFlower, secondShot);
-    }
-
-    public Path advanceToBeforeSecondFlower() {
-        return Paths.curve(secondShot, advanceToBeforeSecondFlowerControlPoint1,
-                advanceToBeforeSecondFlowerControlPoint2, beforeSecondFlower)
-                .linear(secondShot, beforeSecondFlower);
-    }
-
-    public Path advanceToSecondFlower() {
-        return Paths.line(beforeSecondFlower, secondFlower).linear(beforeSecondFlower, secondFlower);
-    }
-
-    public Path advanceToThirdShot() {
-        return Paths.curve(secondFlower, advanceToThirdShotControlPoint1,
-                advanceToThirdShotControlPoint2, thirdShot).linear(secondFlower, thirdShot);
-    }
-
-    public Path advanceToPark() {
-        return Paths.curve(thirdShot, advanceToParkControlPoint1, park).linear(thirdShot, park);
     }
 }
