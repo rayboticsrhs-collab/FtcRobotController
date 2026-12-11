@@ -34,4 +34,9 @@ kotlin {
 
 dependencies {
     implementation project(':FtcRobotController')
+
+    // Unit tests: run on your computer (no robot) with ./gradlew :TeamCode:testDebugUnitTest
+    testImplementation 'junit:junit:4.13.2'
+    // Android's built-in org.json is only an empty stub in unit tests, so use the real one.
+    testImplementation 'org.json:json:20240303'
 }

@@ -24,7 +24,12 @@ public class AutoSeraph extends LinearOpMode {
     private Follower follower;
 
     // Paths come from the visualizer save file; see PedroPathFile for how to update them.
-    private static final String PATH_FILE = "AutoSeraph.pp.json";
+    public static final String PATH_FILE = "AutoSeraph.pp.json";
+    /** Every path name autoRoutine() uses; checked at init and by AutoSeraphPathFileTest. */
+    public static final String[] PATH_NAMES = {
+            "advanceToFirstShot", "advanceToBeforeFirstFlower", "advanceToFirstFlower",
+            "advanceToSecondShot", "advanceToBeforeSecondFlower", "advanceToSecondFlower",
+            "advanceToThirdShot", "advanceToPark"};
     private PedroPathFile paths;
 
     public Command autoRoutine() {
@@ -74,10 +79,7 @@ public class AutoSeraph extends LinearOpMode {
         Scheduler.reset();
         robot.initMechanisms(hardwareMap, "intakeMotor", "retractMotor", "blastOff", "rampServo", "limitSwitch");
         paths = PedroPathFile.load(hardwareMap.appContext, PATH_FILE);
-        paths.require(
-                "advanceToFirstShot", "advanceToBeforeFirstFlower", "advanceToFirstFlower",
-                "advanceToSecondShot", "advanceToBeforeSecondFlower", "advanceToSecondFlower",
-                "advanceToThirdShot", "advanceToPark");
+        paths.require(PATH_NAMES);
         follower = Constants.create(hardwareMap);
         follower.setPose(paths.getStartPose());
         follower.update();
